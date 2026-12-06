@@ -1,0 +1,21 @@
+/* Hallmark · shape: Marquee Hero + Portfolio Grid · genre: editorial · theme: Ink (by request) · job: hire · draw: by request
+ * hero: poster · nav: bar · footer: ink band · imagery: none (projects set in type) · signature: the statement owns the first screen, the work sits in ruled wells below · ink: paper colourway
+ * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: R, no photographs yet so the grid is type only; add real project images through the slot pattern when they exist */
+/* Hallmark · waive 22 · ink and greys at zero chroma · the portfolio is printed in plain black, as a notice board is, so the work stays the colour */
+/* Hallmark · waive 26b · no project card or contact link is ever disabled · every control on this portfolio stays live */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+@keyframes card-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card-in { animation: card-in var(--dur-short) var(--ease-out) both; }
+
+.link-quiet { text-decoration: underline; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-micro) var(--ease-out); font-weight: 600; }
+.link-quiet:hover { text-decoration-color: var(--color-accent); }
+
+a:active, button:active { opacity: 0.8; }
