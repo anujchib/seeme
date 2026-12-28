@@ -19,3 +19,10 @@
 .link-quiet:hover { text-decoration-color: var(--color-accent); }
 
 a:active, button:active { opacity: 0.8; }
+
+/* Three.js dots: a canvas behind the page, and the empty slots it draws into. */
+.dot-field { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -10; pointer-events: none; }
+.dot-field canvas { display: block; width: 100%; height: 100%; }
+/* Without WebGL the slots close up and the cards keep a printed dot pattern. */
+:root:not([data-dots="on"]) .dot-plate { background: radial-gradient(circle, var(--color-rule) 1.5px, transparent 2px) 0 0 / 10px 10px; }
+:root[data-dots="off"] .dot-slot { display: none; }
