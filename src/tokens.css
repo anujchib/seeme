@@ -26,6 +26,7 @@
   --color-rule-2: oklch(93.5% 0.003 100);
   --color-accent: oklch(50% 0.095 188);
   --color-accent-ink: oklch(99.5% 0.003 100);
+  --color-accent-on-ink: oklch(76% 0.115 188);
   --color-accent-soft: oklch(93% 0.05 190);
   --color-accent-soft-ink: oklch(27% 0.045 190);
   --color-focus: oklch(50% 0.095 188);

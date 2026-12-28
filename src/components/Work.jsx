@@ -40,14 +40,23 @@ export default function Work() {
             <li key={project.title} className="card-in">
               <a
                 href={project.href}
-                className="group flex h-full flex-col gap-4 rounded-card border border-rule bg-paper-2 p-6 no-underline transition-colors duration-[var(--dur-short)] hover:border-ink"
+                data-dots-card
+                className="group flex h-full flex-col overflow-hidden rounded-card border border-rule no-underline transition-colors duration-[var(--dur-short)] hover:border-ink"
               >
-                <p className="text-sm text-muted">{project.type} projects, {project.year}</p>
-                <h3 className="text-[length:var(--text-title)]">{project.title}</h3>
-                <p className="text-ink-2">{project.summary}</p>
-                <span className="mt-auto pt-4 font-semibold underline decoration-rule underline-offset-4 group-hover:decoration-accent">
-                  View project
-                </span>
+                <div
+                  data-dots="plate"
+                  data-dots-seed={projects.indexOf(project)}
+                  aria-hidden="true"
+                  className="dot-plate h-44 shrink-0 md:h-52"
+                />
+                <div className="flex flex-1 flex-col gap-4 border-t border-rule bg-paper-2 p-6">
+                  <p className="text-sm text-muted">{project.type} projects, {project.year}</p>
+                  <h3 className="text-[length:var(--text-title)]">{project.title}</h3>
+                  <p className="text-ink-2">{project.summary}</p>
+                  <span className="mt-auto pt-4 font-semibold underline decoration-rule underline-offset-4 group-hover:decoration-accent">
+                    View project
+                  </span>
+                </div>
               </a>
             </li>
           ))}

@@ -18,4 +18,14 @@ All the words on the page live in `src/content.js`. Replace every `[BRACKETED]` 
 - `src/components/`: Nav, Hero, Work, About, Contact.
 - `src/index.css`: imports and the few custom rules.
 
-Dependencies: React and Tailwind only (plus Vite to build).
+## The dots
+
+One set of dots, drawn with Three.js, changes shape as the page scrolls: an eye that follows the cursor, a pattern on each project card, a loose cloud, then an envelope that opens when the email button is hovered.
+
+- `src/dots/shapes.js`: the four shapes and the card patterns.
+- `src/dots/field.js`: the renderer, scroll timing and cursor.
+- `src/components/DotField.jsx`: loads the above after the page has painted.
+
+Any element with `data-dots="eye|plate|cloud|envelope"` is a slot, and the shape fills whatever size the layout gives it. Colours come from `src/tokens.css`. Visitors who prefer reduced motion get still pictures, and without WebGL the slots close up.
+
+Dependencies: React, Tailwind and Three.js (plus Vite to build).

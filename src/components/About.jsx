@@ -20,6 +20,7 @@ export default function About() {
               {text}
             </p>
           ))}
+          <div data-dots="cloud" aria-hidden="true" className="dot-slot min-h-64 lg:flex-1" />
         </div>
 
         <div className="flex flex-col gap-12">
