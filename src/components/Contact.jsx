@@ -32,7 +32,7 @@ export default function Contact() {
             </a>
           </div>
         </div>
-        <div data-dots="envelope" aria-hidden="true" className="dot-slot h-64 lg:h-auto lg:min-h-80" />
+        <div data-dots="envelope" aria-hidden="true" className="dot-slot h-80 lg:h-auto lg:min-h-80" />
         <p className="text-sm lg:col-span-2 text-paper-3">Copyright [YEAR] {profile.name}</p>
       </div>
     </footer>

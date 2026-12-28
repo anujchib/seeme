@@ -264,7 +264,7 @@ export function createEnvelope(n, rnd) {
       cx = rect.x + rect.w / 2
       w = Math.min(rect.w * 0.86, (rect.h * 0.74) / H)
       open = smooth(state.open)
-      cy = rect.y + rect.h / 2 + open * w * 0.1
+      cy = rect.y + rect.h / 2 + open * w * 0.17 // drops a little to make room for the flap
       flap = Math.cos(open * Math.PI * 0.86)
       unit = Math.max(2.6, w * 0.0105)
       sinX = Math.sin(-state.tiltY * 0.3); cosX = Math.cos(-state.tiltY * 0.3)

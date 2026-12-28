@@ -18,6 +18,8 @@
 .link-quiet { text-decoration: underline; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-micro) var(--ease-out); font-weight: 600; }
 .link-quiet:hover { text-decoration-color: var(--color-accent); }
 
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
 a:active, button:active { opacity: 0.8; }
 
 /* Three.js dots: a canvas behind the page, and the empty slots it draws into. */

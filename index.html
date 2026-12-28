@@ -3,9 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>[YOUR NAME] | Portfolio</title>
-    <meta name="description" content="[YOUR NAME]: [YOUR FIELD] student. Selected projects and contact details." />
-    <link rel="icon" href="data:," />
+    <!-- %NAME%, %DESCRIPTION% and %URL% are filled in from src/content.js by vite.config.js -->
+    <title>%NAME% | Portfolio</title>
+    <meta name="description" content="%DESCRIPTION%" />
+    <meta name="theme-color" content="#fefdfb" />
+    <link rel="canonical" href="%URL%/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%URL%/" />
+    <meta property="og:title" content="%NAME% | Portfolio" />
+    <meta property="og:description" content="%DESCRIPTION%" />
+    <meta property="og:image" content="%URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="An eye drawn in black and teal dots beside the words: %HEADLINE%" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />

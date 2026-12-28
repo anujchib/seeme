@@ -180,6 +180,8 @@ export function createDotField(canvas, { still = false } = {}) {
   const pointer = { x: 0, y: 0, active: false, clientX: 0, clientY: 0, seen: false }
   let hovered = null
   let wantOpen = false
+  const noHover = window.matchMedia('(hover: none)')
+  let arrivedAt = Infinity
 
   function onPointer(e) {
     pointer.clientX = e.clientX
@@ -233,7 +235,13 @@ export function createDotField(canvas, { still = false } = {}) {
     const ty = pointer.active ? (pointer.clientY / view.h) * 2 - 1 : 0
     tilt.x += (tx - tilt.x) * ease
     tilt.y += (ty - tilt.y) * ease
-    open += ((wantOpen ? 1 : 0) - open) * ease
+    // Phones cannot hover, so there the envelope opens shortly after it has formed on screen.
+    const middle = slots.envelope.y + slots.envelope.h / 2 - scrollY
+    const formed = scrollY >= (steps[2]?.end ?? Infinity) && middle > 0 && middle < window.innerHeight
+    if (!formed) arrivedAt = Infinity
+    else if (arrivedAt === Infinity) arrivedAt = time
+    const opens = wantOpen || (!still && noHover.matches && time - arrivedAt > 0.9)
+    open += ((opens ? 1 : 0) - open) * (opens && !wantOpen ? ease * 0.45 : ease)
     for (const c of cards) {
       c.dt = dt * energy
       c.hot += ((hovered && c.card === hovered ? 1 : 0) - c.hot) * ease

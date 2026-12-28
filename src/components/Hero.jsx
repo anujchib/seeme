@@ -6,7 +6,7 @@ export default function Hero() {
       <div>
         <h1
           id="hero-title"
-          className="max-w-[16ch] text-[clamp(3rem,8vw,7.5rem)] leading-[1.0]"
+          className="max-w-[16ch] text-[clamp(3rem,8vw,7.5rem)] lg:text-[clamp(3rem,7.5vw,7.5rem)] leading-[1.0]"
         >
           {profile.headline}
         </h1>

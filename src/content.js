@@ -1,5 +1,10 @@
 // All the words on the page live here. Replace every [BRACKETED] value with your own.
 
+// The live address, used for link previews on LinkedIn, WhatsApp and so on.
+export const site = {
+  url: 'https://seeme-tau.vercel.app',
+}
+
 export const profile = {
   name: '[YOUR NAME]',
   headline: 'I build clear, careful things for the web.',

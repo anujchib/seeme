@@ -8,14 +8,14 @@ const links = [
 
 export default function Nav() {
   return (
-    <header className="border-b border-rule">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 py-4 md:px-16">
-        <a href="#top" className="font-display text-lg font-bold no-underline">
+    <header className="sticky top-0 z-[var(--z-sticky-nav)] border-b border-rule bg-paper">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-6 py-2 md:gap-8 md:px-16 md:py-4">
+        <a href="#top" className="min-w-0 truncate py-2 font-display font-bold no-underline md:text-lg">
           {profile.name}
         </a>
-        <nav aria-label="Main" className="flex gap-6">
+        <nav aria-label="Main" className="flex shrink-0 gap-4 text-sm md:gap-6 md:text-base">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="link-quiet py-2 no-underline">
+            <a key={link.href} href={link.href} className="link-quiet py-3 no-underline md:py-2">
               {link.label}
             </a>
           ))}

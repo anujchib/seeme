@@ -19,6 +19,10 @@ function FilterTag({ label, active, onClick }) {
   )
 }
 
+// Three columns only when they fill evenly; otherwise two, so no row is left mostly empty.
+const columns = projects.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+const plateHeight = projects.length % 3 === 0 ? '' : ' lg:h-64'
+
 export default function Work() {
   const [active, setActive] = useState('All')
   const visible = active === 'All' ? projects : projects.filter((p) => p.type === active)
@@ -35,7 +39,7 @@ export default function Work() {
           </div>
         </div>
 
-        <ul key={active} className="mt-12 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <ul key={active} className={'mt-12 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 ' + columns}>
           {visible.map((project) => (
             <li key={project.title} className="card-in">
               <a
@@ -47,7 +51,7 @@ export default function Work() {
                   data-dots="plate"
                   data-dots-seed={projects.indexOf(project)}
                   aria-hidden="true"
-                  className="dot-plate h-44 shrink-0 md:h-52"
+                  className={'dot-plate h-44 shrink-0 md:h-52' + plateHeight}
                 />
                 <div className="flex flex-1 flex-col gap-4 border-t border-rule bg-paper-2 p-6">
                   <p className="text-sm text-muted">{project.type} projects, {project.year}</p>
